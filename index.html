@@ -1,0 +1,1095 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tarih 500</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#0a0f1e;
+  --bg2:#1b1740;
+  --bg3:#2a1a3e;
+  --glass:rgba(255,255,255,.06);
+  --glass-2:rgba(255,255,255,.1);
+  --glass-border:rgba(212,175,55,.22);
+  --gold:#d4af37;
+  --gold-soft:#f1d67a;
+  --green:#22c55e;
+  --green-soft:rgba(34,197,94,.18);
+  --red:#ef4444;
+  --red-soft:rgba(239,68,68,.18);
+  --text:#f4f2ea;
+  --muted:#a3a8c3;
+  --radius:22px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;
+  font-family:'Manrope',-apple-system,BlinkMacSystemFont,sans-serif;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(212,175,55,.08), transparent 40%),
+    radial-gradient(circle at 85% 90%, rgba(139,92,246,.14), transparent 45%),
+    linear-gradient(160deg,var(--bg1),var(--bg2) 55%,var(--bg3));
+  background-attachment:fixed;
+  color:var(--text);
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  padding:28px 16px 60px;
+}
+.app{width:100%;max-width:640px;display:flex;flex-direction:column;gap:16px}
+
+.eyebrow{
+  display:flex;align-items:center;gap:10px;
+  font-family:'Cinzel',serif;
+  letter-spacing:.14em;
+  font-size:12px;
+  color:var(--gold-soft);
+  text-transform:uppercase;
+  justify-content:center;
+}
+.eyebrow .line{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--glass-border),transparent)}
+
+.card{
+  background:var(--glass);
+  backdrop-filter:blur(22px) saturate(150%);
+  -webkit-backdrop-filter:blur(22px) saturate(150%);
+  border:1px solid var(--glass-border);
+  border-radius:var(--radius);
+  padding:28px 24px;
+  box-shadow:0 25px 70px -20px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.08);
+  animation:cardIn .5s cubic-bezier(.16,1,.3,1);
+}
+.hidden{display:none !important}
+
+@keyframes cardIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+h1{
+  font-family:'Cinzel',serif;
+  font-weight:800;
+  font-size:clamp(26px,6vw,34px);
+  margin:0 0 6px;
+  text-align:center;
+  background:linear-gradient(135deg,var(--gold-soft),var(--gold) 50%,#e8c874);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  letter-spacing:.02em;
+}
+.sub{text-align:center;color:var(--muted);font-size:14.5px;margin:0 0 22px;line-height:1.55}
+
+.stat-row{display:flex;gap:10px;margin-bottom:22px}
+.stat{
+  flex:1;background:var(--glass-2);border:1px solid rgba(255,255,255,.08);
+  border-radius:14px;padding:14px 10px;text-align:center;
+}
+.stat b{display:block;font-size:22px;font-family:'Cinzel',serif}
+.stat span{font-size:11.5px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+.stat.gold b{color:var(--gold-soft)}
+.stat.green b{color:var(--green)}
+.stat.red b{color:var(--red)}
+
+.btn{
+  appearance:none;border:none;cursor:pointer;font-family:'Manrope',sans-serif;
+  border-radius:14px;font-weight:700;font-size:15.5px;padding:15px 18px;
+  transition:transform .15s ease, box-shadow .15s ease, background .2s ease, border-color .2s ease;
+  width:100%;
+}
+.btn:active{transform:scale(.97)}
+.btn-primary{
+  background:linear-gradient(135deg,var(--gold-soft),var(--gold));
+  color:#1a1408;box-shadow:0 8px 24px -8px rgba(212,175,55,.55);
+}
+.btn-primary:hover{box-shadow:0 10px 28px -6px rgba(212,175,55,.7);transform:translateY(-1px)}
+.btn-ghost{
+  background:var(--glass-2);color:var(--text);border:1px solid rgba(255,255,255,.14);
+  margin-top:10px;
+}
+.btn-ghost:hover{background:rgba(255,255,255,.14)}
+.btn-ghost b{color:var(--gold-soft)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* progress bar */
+.progress-wrap{margin-bottom:18px}
+.progress-meta{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:7px;letter-spacing:.03em}
+.progress-track{height:9px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;border:1px solid rgba(255,255,255,.06)}
+.progress-fill{
+  height:100%;border-radius:99px;
+  background:linear-gradient(90deg,var(--gold) 0%,var(--gold-soft) 100%);
+  position:relative;transition:width .45s cubic-bezier(.16,1,.3,1);
+}
+.progress-fill::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);
+  width:40%;animation:shimmer 1.8s ease-in-out infinite;
+}
+@keyframes shimmer{0%{transform:translateX(-120%)}100%{transform:translateX(340%)}}
+
+.mode-badge{
+  display:inline-block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--bg1);background:var(--gold-soft);padding:3px 10px;border-radius:99px;
+  font-weight:700;margin-bottom:10px;
+}
+
+#qWrap{animation:qIn .4s cubic-bezier(.16,1,.3,1)}
+@keyframes qIn{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:translateX(0)}}
+.qnum{color:var(--gold-soft);font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+h2#q{font-size:clamp(18px,4.6vw,22px);line-height:1.42;margin:0 0 22px;font-weight:700}
+
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:480px){.options{grid-template-columns:1fr}}
+
+.opt{
+  display:flex;align-items:center;gap:10px;text-align:left;
+  background:var(--glass-2);border:1px solid rgba(255,255,255,.12);
+  border-radius:14px;padding:13px 14px;cursor:pointer;
+  font-size:14.5px;font-weight:600;color:var(--text);line-height:1.3;
+  transition:transform .15s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.opt:hover:not(:disabled){background:rgba(255,255,255,.14);transform:translateY(-2px);border-color:var(--glass-border)}
+.opt:active:not(:disabled){transform:translateY(0) scale(.98)}
+.opt .lab{
+  flex:0 0 auto;width:26px;height:26px;border-radius:8px;
+  background:rgba(212,175,55,.16);border:1px solid rgba(212,175,55,.35);
+  display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;
+  font-size:13px;color:var(--gold-soft);font-weight:700;
+}
+.opt.correct{
+  background:var(--green-soft);border-color:var(--green);color:#d7ffe6;
+  animation:pop .35s ease;box-shadow:0 0 0 1px var(--green) inset;
+}
+.opt.correct .lab{background:var(--green);border-color:var(--green);color:#06280f}
+.opt.wrong{
+  background:var(--red-soft);border-color:var(--red);color:#ffe1e1;
+  animation:shake .4s ease;box-shadow:0 0 0 1px var(--red) inset;
+}
+.opt.wrong .lab{background:var(--red);border-color:var(--red);color:#2b0505}
+.opt:disabled{cursor:default}
+.opt:disabled:not(.correct):not(.wrong){opacity:.45}
+
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.035)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+
+.next-wrap{margin-top:20px;min-height:52px}
+.feedback-line{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;margin-bottom:12px;min-height:20px}
+.feedback-line.ok{color:var(--green)}
+.feedback-line.no{color:var(--red)}
+
+/* result screen */
+.result-score{
+  text-align:center;margin:6px 0 22px;
+}
+.result-score .big{
+  font-family:'Cinzel',serif;font-size:56px;font-weight:800;
+  background:linear-gradient(135deg,var(--gold-soft),var(--gold));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  line-height:1;
+}
+.result-score .lbl{color:var(--muted);font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;margin-top:6px}
+
+.hint{font-size:12.5px;color:var(--muted);text-align:center;margin-top:14px;line-height:1.5}
+.reset-link{
+  display:block;text-align:center;margin-top:16px;color:var(--muted);
+  font-size:12px;text-decoration:underline;cursor:pointer;background:none;border:none;font-family:inherit;
+}
+.reset-link:hover{color:var(--text)}
+
+/* login */
+.login-icon{
+  width:64px;height:64px;border-radius:18px;margin:0 auto 18px;
+  background:linear-gradient(135deg,var(--gold-soft),var(--gold));
+  display:flex;align-items:center;justify-content:center;font-size:30px;
+  box-shadow:0 10px 30px -8px rgba(212,175,55,.55);
+}
+.field-label{
+  font-size:12.5px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase;
+  margin-bottom:8px;display:block;font-weight:700;
+}
+.text-input{
+  width:100%;background:var(--glass-2);border:1px solid rgba(255,255,255,.16);
+  border-radius:14px;padding:14px 16px;color:var(--text);font-family:inherit;
+  font-size:16px;font-weight:600;margin-bottom:6px;transition:border-color .2s ease, background .2s ease;
+}
+.text-input:focus{outline:none;border-color:var(--gold);background:rgba(255,255,255,.12)}
+.text-input::placeholder{color:var(--muted);font-weight:500}
+.field-error{color:var(--red);font-size:12.5px;font-weight:600;min-height:18px;margin-bottom:10px}
+
+.user-badge{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  font-size:13px;color:var(--muted);margin-bottom:16px;
+}
+.user-badge .name{color:var(--gold-soft);font-weight:700}
+.user-badge button{
+  background:none;border:none;color:var(--muted);text-decoration:underline;
+  font-size:12px;cursor:pointer;font-family:inherit;padding:0;
+}
+.user-badge button:hover{color:var(--text)}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="eyebrow"><span class="line"></span><span>Osmanlı'dan Cumhuriyet'e</span><span class="line"></span></div>
+
+  <!-- LOGIN SCREEN -->
+  <div class="card hidden" id="loginScreen">
+    <div class="login-icon">👤</div>
+    <h1>Giriş Yap</h1>
+    <p class="sub">İlerlemen ve istatistiklerin bu isimle bu cihazda saklanır.</p>
+    <label class="field-label" for="usernameInput">Kullanıcı Adı</label>
+    <input class="text-input" id="usernameInput" type="text" placeholder="Adını yaz…" maxlength="24" autocomplete="off">
+    <div class="field-error" id="usernameError"></div>
+    <button class="btn btn-primary" onclick="submitLogin()">Devam Et →</button>
+  </div>
+
+  <!-- START SCREEN -->
+  <div class="card hidden" id="startScreen">
+    <div class="user-badge">👋 Hoş geldin, <span class="name" id="userNameLabel">Misafir</span> <button onclick="switchUser()">(kullanıcı değiştir)</button></div>
+    <h1>📜 Tarih 500</h1>
+    <p class="sub">Türk ve dünya tarihinden <b id="totalCountLabel">480</b> soruluk çoktan seçmeli bilgi yarışması. Her soruda 4 şıktan doğru cevabı seç.</p>
+    <div class="stat-row">
+      <div class="stat gold"><b id="allTimeTotal">0</b><span>Çözülen Soru</span></div>
+      <div class="stat green"><b id="allTimeCorrect">0</b><span>Doğru</span></div>
+      <div class="stat red"><b id="allTimeWrong">0</b><span>Yanlış</span></div>
+    </div>
+    <button class="btn btn-primary" onclick="startQuiz(false)">▶️ Teste Başla</button>
+    <button class="btn btn-ghost" id="reviewBtn" onclick="startQuiz(true)">🔁 Yanlışları Tekrar Çöz (<b id="wrongCount">0</b>)</button>
+    <p class="hint">İlerlemen bu cihazda otomatik olarak kaydedilir.</p>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div class="card hidden" id="quizScreen">
+    <div class="mode-badge hidden" id="modeBadge">Yanlış Tekrar Modu</div>
+    <div class="progress-wrap">
+      <div class="progress-meta"><span id="qCounter">Soru 1 / 480</span><span id="scoreLine">✅ 0 &nbsp;❌ 0 &nbsp;·&nbsp; %0</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    </div>
+    <div id="qWrap">
+      <div class="qnum" id="qEra"></div>
+      <h2 id="q"></h2>
+      <div class="options" id="options"></div>
+      <div class="next-wrap">
+        <div class="feedback-line" id="feedbackLine"></div>
+        <button class="btn btn-primary hidden" id="nextBtn" onclick="nextQuestion()">Sonraki Soru →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div class="card hidden" id="resultScreen">
+    <div class="user-badge">👤 <span class="name" id="userNameLabel2">Misafir</span></div>
+    <h1 id="resultTitle">🎉 Test Tamamlandı</h1>
+    <div class="result-score">
+      <div class="big" id="resultPct">%0</div>
+      <div class="lbl">Bu Oturumdaki Başarı</div>
+    </div>
+    <div class="stat-row">
+      <div class="stat green"><b id="resultCorrect">0</b><span>Doğru</span></div>
+      <div class="stat red"><b id="resultWrong">0</b><span>Yanlış</span></div>
+      <div class="stat gold"><b id="resultTotal">0</b><span>Soru</span></div>
+    </div>
+    <button class="btn btn-primary" onclick="startQuiz(false)">🔄 Tüm Soruları Tekrar Çöz</button>
+    <button class="btn btn-ghost" id="reviewBtn2" onclick="startQuiz(true)">🔁 Yanlışları Tekrar Çöz (<b id="wrongCount2">0</b>)</button>
+    <button class="reset-link" onclick="goHome()">Ana ekrana dön</button>
+  </div>
+</div>
+
+<script>
+/* ====================== VERİ ====================== */
+const data=[
+{q:"İslamiyet'i kabul eden ilk Türk devleti hangisidir?",a:'İtil Bulgarları'},
+{q:"İslamiyet'i kabul eden ilk Türk topluluğu hangisidir?",a:'Karluklar'},
+{q:'Parayı kullanan ilk Türk devleti?',a:'Göktürkler'},
+{q:'Kendi adına para bastıran ilk Türk devleti ve hükümdarı?',a:'Türgişler Baga Tarkan'},
+{q:'Çin kaynaklarında Türk kelimesinin onlamı?',a:'Miğfer'},
+{q:"İslamiyet'in yayılmasını engelleyen devletler?",a:'Hazarlar - Türgişler'},
+{q:"Kendilerini Avrupa Hun Devleti'nin varisi olarak gören devlet?",a:'Macarlar'},
+{q:'"Çar" unvanını kullanan ilk Türk devleti?',a:'Tuna Bulgarları'},
+{q:'"Tanrının Kırbacı", "Cesur Kavimlerin Efendisi" olarak bilinen Türk hükümdarı?',a:'Atilla'},
+{q:"Asya Hun Devleti'nden sonra Orta Asya'ya hükmeden devlet?",a:'Avarlar'},
+{q:"Cengiz Han'a itaat eden ilk Müslüman Türk topluluğu?",a:'Karluklar'},
+{q:'Yerleşik yaşama geçen ilk Türk devleti?',a:'Uygurlar'},
+{q:'Çin esaretinden kurtulup devlet kuran Türk devleti?',a:'Kutluk Devleti'},
+{q:'Orhun Abideleri hangi ülkede yer almaktadır?',a:'Moğolistan'},
+{q:'Toplumsal hiyerarşi küçükten büyüğe nasıldır?',a:'Oguş - Urug - Boy - Bodun - İl'},
+{q:'Türk-İslam tarihini başlatan savaş hangisidir?',a:'Talas Savaşı'},
+{q:'İlk cami-medrese-kervansaray-posta teşkilatı örneklerini veren devlet?',a:'Karahanlılar'},
+{q:"İslamiyet'i koruyan ilk hükümdar?",a:'Gazneli Mahmut'},
+{q:'Gazneliler döneminde yaşayan ünlü bilim adamı?',a:'Biruni'},
+{q:'Gaznelilerin yıkılmasını kolaylaştıran savaş?',a:'Dandanakan Savaşı'},
+{q:'"Doğu\'nun ve Batı\'nın Sultanı" unvanı kime verilmiştir?',a:'Tuğrul Bey'},
+{q:'"Ebu\'l Fetih" unvanı kime verilmiştir?',a:'Alparslan'},
+{q:'İlk Bizans-Büyük Selçuklu savaşı hangisidir?',a:'Pasinler Savaşı'},
+{q:"Malazgirt Savaşı'nın diğer adları?",a:'Yurtaşan - Yurtkuran Savaşı'},
+{q:'İlk kurulan beylik?',a:'Saltuklular'},
+{q:'En güçlü olan beylik?',a:'Danişmentliler'},
+{q:'Denizcilikle uğraşan beylik?',a:'Çaka Beyliği'},
+{q:'Ali Kuşçu hangi devletlerde yaşamıştır?',a:'Timur - Akkoyunlu - Osmanlı'},
+{q:"Azerbaycan'ın Türkleşmesini sağlayan devlet hangisidir?",a:'Karakoyunlular'},
+{q:'Kutsal bölgelere hakim olan ilk Türk-İslam devleti?',a:'Akşitler'},
+{q:"Kudüs'ü Haçlılardan kurtaran devlet?",a:'Eyyubiler'},
+{q:'Maristan adı verilen hastaneleri yapan devlet?',a:'Tolunoğulları'},
+{q:'Bimaristan adı verilen hastaneyi yapan devlet?',a:'Karahanlılar'},
+{q:"İslamiyet'i kabul eden ilk Moğol devleti?",a:'Altın Orda Devleti'},
+{q:"İslamiyet'i kabul etmeyen tek Moğol devleti?",a:'Kubilay Hanlığı'},
+{q:'Timurların hangi devleti yıkması ile Rusların güneye inmesi kolaylaştı?',a:'Altın Orda Devleti'},
+{q:'Hangi devletin yıkılması ile Anadolu Moğol istilasına açık hale geldi?',a:'Harzemşahlar'},
+{q:"Anadolu'daki ilk dini isyan?",a:'Baba İshak İsyanı'},
+{q:"Anadolu Selçuklu Devleti'nin en parlak dönemi?",a:'I. Alaaddin Keykubat'},
+{q:"Büyük Selçuklu Devleti'nin en parlak dönemi?",a:'Melikşah'},
+{q:"Büyük Selçuklu Devleti'nin son hükümdarı?",a:'Sultan Sencer'},
+{q:"Büyük Selçuklu Devleti'nin yıkılmasını hızlandıran savaş?",a:'Katvan Savaşı'},
+{q:"Anadolu Selçuklu Devleti'nin yıkılmasını hızlandıran savaş?",a:'Kösedağ Savaşı'},
+{q:'Malazgirt ve Kösedağ savaşlarının ortak özelliği?',a:'Beyliklerin kurulmasına yol açmıştır.'},
+{q:"Osmanlı'da ilk verginin adı?",a:'Bac Vergisi'},
+{q:'Aşiretten Beyliğe geçiş hangi padişah döneminde oldu?',a:'Osman Bey'},
+{q:'Beylikten Devlete geçiş hangi padişah döneminde oldu?',a:'Orhan Bey'},
+{q:"Osmanlı'ya katılan ilk beylik?",a:'Karesioğulları'},
+{q:'İlk vezir kimdir?',a:'Alaaddin Paşa'},
+{q:'İlk medrese nerede, kimin döneminde açıldı?',a:'Orhan Bey - İznik'},
+{q:'İlk müderris kimdir?',a:'Davud-i Kayseri'},
+{q:'İlk kadı kimdir?',a:'Dursun Fakih'},
+{q:'Savaş alanında ölen ilk padişah?',a:'I. Murat'},
+{q:"Türk Bayrağı'nın şekillendiği savaş?",a:'I. Kosova Savaşı'},
+{q:'İlk Osmanlı-Haçlı savaşı?',a:'Sırpsındığı Savaşı'},
+{q:"Edirne'nin başkent oluşu hangi savaş sonrası?",a:'Sazlıdere Savaşı'},
+{q:'İlk defterdar-kazasker-sadrazam ataması hangi padişah döneminde?',a:'I. Murat'},
+{q:'Rumeli Beylerbeyliğini kuran padişah?',a:'I. Murat'},
+{q:'Anadolu Beylerbeyliğini kuran padişah?',a:'Yıldırım Bayezid'},
+{q:"Anadolu Hisarı'nı yaptıran padişah?",a:'Yıldırım Bayezid'},
+{q:"Rumeli Hisarı'nı yaptıran padişah?",a:'Fatih Sultan Mehmet'},
+{q:'I. Bayezid hangi savaştan sonra "Yıldırım" unvanını aldı?',a:'Frenkçayası Savaşı'},
+{q:'I. Bayezid hangi savaştan sonra "Sultan-ı İklim-i Rum" unvanını aldı?',a:'Niğbolu Savaşı'},
+{q:"Niğbolu Savaşı'nda elde edilen ganimetlerle hangi cami yaptırıldı?",a:'Bursa Ulu Camii'},
+{q:"Osmanlı'yı Fetret Devri'ne sokan savaş hangisidir?",a:'Ankara Savaşı'},
+{q:"Fetret Devri'nde taht mücadelesi veren şehzadeler hangileridir?",a:'İsa, Musa, Mehmet, Süleyman'},
+{q:"Fetret Devri'nde İstanbul'u kuşatan şehzade hangisidir?",a:'Musa Çelebi'},
+{q:"Fetret Devri'ni bitiren, devletin ikinci kurucusu kimdir?",a:'Çelebi Mehmet'},
+{q:"Osmanlı'daki ilk dini ve sosyal içerikli isyan hangisidir?",a:'Şeyh Bedrettin İsyanı'},
+{q:'İlk Osmanlı-Venedik savaşı?',a:'Çalıbey Savaşı'},
+{q:'İlk şeyhülislam ataması yapan padişah?',a:'II. Murat'},
+{q:"İstanbul'u kuşatan padişahlar ve şehzadeler?",a:'Yıldırım Bayezid, Şehzade Musa, II. Murat, II. Mehmet'},
+{q:"Fatih'in alamadığı karada ve denizdeki iki yer?",a:'Belgrad - Rodos'},
+{q:'Hangi bölgenin alınması ile Karadeniz bir Türk gölü olmuştur?',a:'Kırım'},
+{q:'Fatih döneminde kime ayrıcalık verilmiştir?',a:'Venedik'},
+{q:'Kendi portresini yaptıran ilk Osmanlı padişahı?',a:'Fatih Sultan Mehmet'},
+{q:"İstanbul'un fethinin dünya tarihi açısından en önemli üç sonucu?",a:'Rönesans, Coğrafi Keşifler, Feodalitenin zayıflaması'},
+{q:"Osmanlı'da yükselme içinde duraklama dönemi?",a:'II. Bayezid'},
+{q:"II. Bayezid'in reddettiği iki ünlü bilim insanı?",a:'Kristof Kolomb - Leonardo Da Vinci'},
+{q:'İlk avarız vergisini toplayan padişah?',a:'II. Bayezid'},
+{q:'8 yıla 80 yıllık iş sığdıran padişah?',a:'Yavuz Sultan Selim'},
+{q:"Osmanlı'ya katılan son beylik?",a:'Dulkadiroğulları'},
+{q:"Yavuz döneminde Avrupa'da yaşanan önemli gelişme?",a:'Reform Hareketleri'},
+{q:'İlk Celali İsyanı olan Bozoklu Celal İsyanı nerede çıktı?',a:'Tokat'},
+{q:"Hangi bölgenin alınması ile Osmanlı Orta Avrupa'da söz sahibi oldu?",a:'Belgrad'},
+{q:'Avusturya üzerinde oluşan üstünlük hangi antlaşma ile oldu?',a:'İbrahim Paşa (İstanbul) Antlaşması'},
+{q:'İlk Osmanlı-İran antlaşması?',a:'Amasya Antlaşması'},
+{q:'ABD Temsilciler Meclisinde portresi olan padişah?',a:'Kanuni Sultan Süleyman'},
+{q:"Kanuni'nin emri ile idam edilen denizci?",a:'Piri Reis'},
+{q:'"Donanma Günü" olarak kutlanan gelişme?',a:'Preveze Deniz Savaşı'},
+{q:"Akdeniz'in Türk gölü olması hangi padişah döneminde?",a:'Kanuni Sultan Süleyman'},
+{q:"Barbaros'un Osmanlı'ya dahil olması ile hangi ülke Osmanlı mülkü sayıldı?",a:'Cezayir'},
+{q:"Kanuni'nin son seferi?",a:'Zigetvar'},
+{q:'Savaşa gitmeyen ilk Osmanlı padişahı?',a:'II. Selim'},
+{q:"İnebahtı'da kolunu kaybeden ünlü romancı?",a:'Cervantes'},
+{q:"Sokullu'nun 3 önemli projesi?",a:'Don-Volga Kanalı, Süveyş Kanalı, Marmara Projesi'},
+{q:"Sokullu'nun sadrazamlık yaptığı padişahlar?",a:'Kanuni, II. Selim, III. Murat'},
+{q:'Takiyüddin Mehmet ilk rasathaneyi kimin döneminde yaptırdı?',a:'III. Murat'},
+{q:'Doğuda ve Batıda en geniş sınırlara ne zaman ulaşıldı?',a:'Ferhat Paşa - Bucaş Antlaşmaları'},
+{q:'"Eğri Fatihi" olarak bilinen padişah kimdir?',a:'III. Mehmet'},
+{q:'Avusturya üzerindeki üstünlüğümüzün başladığı ve bittiği antlaşmalar hangileridir?',a:'İbrahim Paşa Antlaşması - Zitvatorok Antlaşması'},
+{q:'Sancağa çıkma geleneğini kaldıran padişah?',a:'III. Mehmet'},
+{q:'Ekber ve Erşed uygulamasını getiren padişah?',a:'I. Ahmet'},
+{q:'Mavi Camii olarak bilinen cami hangisidir?',a:'Sultan Ahmet Camii'},
+{q:'"Anadolu\'nun El-Hamrası" olarak bilinen yapı?',a:'Divriği Ulu Camii'},
+{q:"Doğu'da toprak kaybının yaşandığı ilk antlaşma?",a:'Nasuh Paşa Antlaşması'},
+{q:"II. Osman'ın Yeniçerileri kaldırma fikrini oluşturan kuşatma?",a:'Hotin Kuşatması'},
+{q:'Günümüz Türkiye-İran sınırını oluşturan antlaşma?',a:'Kasr-ı Şirin Antlaşması'},
+{q:'Kanatlı uçuşu gerçekleştiren kişi?',a:'Hezarfen Ahmet Çelebi'},
+{q:"Batı'da en geniş sınırlara ulaşılan antlaşma?",a:'Bucaş Antlaşması'},
+{q:'Vakayı Vakvakiye kimin döneminde yaşandı?',a:'IV. Mehmet'},
+{q:"Osmanlı'da en küçük yaşta tahta geçen padişah?",a:'IV. Mehmet'},
+{q:"Viyana'yı kuşatıp başarısız olan sadrazam?",a:'Merzifonlu Kara Mustafa Paşa'},
+{q:"Batı'da geniş çaplı ilk toprak kaybının yaşandığı antlaşma?",a:'Karlofça Antlaşması'},
+{q:"Duraklama döneminde Osmanlı'ya karşı oluşturulan Haçlı İttifakındaki devletler?",a:'Venedik, Avusturya, Rusya, Lehistan, Malta'},
+{q:"II. Mustafa'nın tahttan indirilip yerine III. Ahmet'in getirildiği olayın adı?",a:'Edirne Olayı'},
+{q:"Osmanlı'nın kaybettiği toprakları geri alma ümidinin oluştuğu antlaşma?",a:'Prut Antlaşması'},
+{q:"Osmanlı'nın kaybettiği toprakları geri alma ümidinin bittiği antlaşma?",a:'Pasarofça Antlaşması'},
+{q:'Pasarofça Antlaşması ile beraber hangi dönem başladı?',a:'Lale Devri'},
+{q:'Lale Devri hangi olayla bitti?',a:'Patrona Halil İsyanı'},
+{q:"Osmanlı'da bir isyanla tahta gelen ve bir isyanla tahttan indirilen padişah?",a:'III. Ahmet'},
+{q:"Lale Devri'nde hangi alanlarda ıslahat yapılmadı?",a:'Askeri'},
+{q:"Osmanlı'nın Batı'da kazançlı imzaladığı son antlaşma?",a:'Belgrad Antlaşması'},
+{q:"Belgrad Antlaşması'nda arabulucu olan devlet?",a:'Fransa'},
+{q:'Osmanlı Devleti denge siyasetini ilk defa nerede uyguladı?',a:"Fransa'nın Mısır'ı İşgali"},
+{q:"Napolyon'u durduran komutan?",a:'Cezzar Ahmet Paşa'},
+{q:"Osmanlı'ya karşı ayaklanan ilk millet?",a:'Sırplar'},
+{q:"Osmanlı'dan ayrılan ilk millet?",a:'Rumlar (Yunanlılar)'},
+{q:"Osmanlı'nın Kuzey Afrika'daki ilk toprak kaybı?",a:'Cezayir'},
+{q:'Boğazlar meselesinin başladığı antlaşma?',a:'Hünkar İskelesi Antlaşması'},
+{q:'Mısır sorununun başlamasına neden olan antlaşma?',a:'Kütahya Antlaşması'},
+{q:"Osmanlı'nın İngiltere'nin yarı sömürgesi olduğu antlaşma?",a:'Balta Limanı Ticaret Antlaşması'},
+{q:"Kırım Savaşı'nda ilk defa hangi ülkeden borç alındı?",a:'İngiltere'},
+{q:'Osmanlı donanmasının yakıldığı yerler sırasıyla nasıldır?',a:'İnebahtı - Çeşme - Navarin - Sinop'},
+{q:"Osmanlı Devleti'nin bir Avrupa devleti sayıldığı antlaşma?",a:'Paris Antlaşması (1856)'},
+{q:'Telgraf hattının döşendiği savaş?',a:'Kırım Savaşı'},
+{q:'Namık Kemal\'in "Vatan Yahut Silistre" oyununu anlattığı savaş?',a:'Kırım Savaşı'},
+{q:"93 Harbi'nde Doğu'daki önemli kadın kahraman?",a:'Nene Hatun'},
+{q:'93 Harbi\'nde Batı\'da "Plevne Kahramanı" olarak bilinen kişi?',a:'Gazi Osman Paşa'},
+{q:'Meclis tarafından onaylanmayan iki antlaşma?',a:'Ayastefanos - Sevr'},
+{q:"Sırbistan'ın bağımsız olma aşamaları hangi antlaşmalar ile oldu?",a:'Bükreş - Edirne - Berlin'},
+{q:"Mustafa Kemal'in gitmek istediği ama yaşının küçük olması nedeniyle katılamadığı savaş?",a:'Dömeke Meydan Savaşı'},
+{q:'İlk karantina uygulamasını getiren padişah?',a:'II. Mahmut'},
+{q:'Tanzimat ve Islahat Fermanlarını yayımlayan padişah?',a:'Abdülmecid'},
+{q:'Kendi heykelini yaptıran ilk padişah?',a:'Abdülaziz'},
+{q:'Mustafa Kemal\'in "Milletin Sarayı" dediği saray?',a:'Dolmabahçe Sarayı'},
+{q:'"Maarifperver" olarak bilinen padişah?',a:'II. Abdülhamid'},
+{q:"Abdülmecid'i devirip Abdülaziz'i tahta çıkarmayı hedefleyen darbenin adı?",a:'Kuleli Olayı'},
+{q:"II. Abdülhamid'i indirip yerine V. Murat'ı çıkarmayı hedefleyen darbenin adı?",a:'Çırağan Baskını'},
+{q:'Ertuğrul Fırkateyni hangi ülkeye gönderildi?',a:'Japonya'},
+{q:"Osmanlı'nın katıldığı ilk olimpiyat?",a:'Stockholm Olimpiyatları'},
+{q:"Osmanlı'da rejime karşı çıkarılan ilk isyan?",a:'31 Mart İsyanı'},
+{q:"Mustafa Kemal'in tarih sahnesine ilk çıkışı?",a:'31 Mart İsyanı'},
+{q:'I. Meşrutiyeti ilan ettiren grup?',a:'Genç Osmanlılar'},
+{q:'II. Meşrutiyeti ilan ettiren grup?',a:'İttihat ve Terakki'},
+{q:'Meclis kararıyla tahttan indirilen ilk ve ikinci padişahlar?',a:'II. Abdülhamid - Vahdettin'},
+{q:"Trablusgarp Savaşı'nda Mustafa Kemal'in lakabı?",a:'Şerif Bey (Gazeteci)'},
+{q:'Dünya tarihinde ilk defa savaş uçağının kullanıldığı savaş?',a:'Trablusgarp Savaşı'},
+{q:'Uşi Antlaşması hangi ülkede imzalandı?',a:'İsviçre'},
+{q:"I. Balkan Savaşı'nda Osmanlı'ya saldıran devletler?",a:'Sırbistan, Karadağ, Yunanistan, Bulgaristan'},
+{q:"I. Balkan Savaşı'ndan sonra meydana gelen hükümet darbesi?",a:'Babıali Baskını'},
+{q:'Babıali Baskını ile indirilen ve getirilen hükümetler?',a:'Kamil Paşa indirildi, Mahmut Şevket Paşa getirildi.'},
+{q:"I. Balkan Savaşı'nı bitiren antlaşma?",a:'Londra Antlaşması'},
+{q:"I. Balkan Savaşı'nda çok toprak kazandığı için II. Balkan Savaşı'na neden olan devlet?",a:'Bulgaristan'},
+{q:"I. Balkan Savaşı'nda olmayan II. Balkan Savaşı'nda olan devlet?",a:'Romanya'},
+{q:"I. Dünya Savaşı'nda en karlı çıkan devletler?",a:'İngiltere, Fransa, Japonya'},
+{q:"I. Dünya Savaşı'nda ilk çekilen ve en son katılan devletler?",a:'Japonya - Yunanistan'},
+{q:'Açılan ilk cephe?',a:'Kafkasya Cephesi'},
+{q:'En çok toprak kaybının yaşandığı cephe?',a:'Suriye-Filistin Cephesi'},
+{q:'"Ben size taarruzu emretmiyorum, ölmeyi emrediyorum." sözü hangi mevzide söylendi?',a:'Conkbayırı'},
+{q:'Toprak kazanılan tek cephe?',a:'Kafkasya Cephesi'},
+{q:'18 Mart Kahramanı?',a:'Cevat Çobanlı'},
+{q:'Wilson İlkelerinde kurulması öngörülen devlet?',a:'Polonya'},
+{q:'Yenen devletlerle yenilen devletler arasında barış görüşmelerinin olduğu konferans?',a:'Paris Barış Konferansı'},
+{q:"Osmanlı'da ilk işgal edilen toprak?",a:'Musul'},
+{q:"Anadolu'da ilk işgal edilen toprak?",a:'Hatay'},
+{q:'İtilaf Devletleri arasında ilk görüş ayrılığının olduğu yer?',a:'Paris Barış Konferansı'},
+{q:"İzmir'in işgalinin haksız olduğunu belirten rapor?",a:'Amiral Bristol Raporu'},
+{q:'Kurulan ilk yararlı cemiyet?',a:'Kars İslam Şurası'},
+{q:'Kuvayı Milliye teriminin geçtiği rapor?',a:'Dr. Esad Işık Raporu'},
+{q:'Amacına ulaşan zararlı cemiyetler?',a:'Alyans İsrailit - Maccabi'},
+{q:"Mustafa Kemal'in Fethi Okyar ile çıkarttığı gazete?",a:'Minber'},
+{q:"Milli Mücadele'nin gerekçesi, amacı ve yönteminin belirlendiği gelişme?",a:'Amasya Genelgesi'},
+{q:'Milli egemenlik ve milli bağımsızlıktan ilk bahseden yer?',a:'Amasya Genelgesi'},
+{q:'Milli sınırlardan ilk bahsedilen yer?',a:'Erzurum Kongresi'},
+{q:'Temsil Heyetinin kurulma kararının alındığı, kurulduğu ve sayısının arttığı gelişmeler?',a:'Amasya Genelgesi (Karar) - Erzurum Kongresi (Kuruldu) - Sivas Kongresi (Sayısı Artıp Tüm Yurdu Temsil'},
+{q:'Manda ve himayenin ilk reddedildiği yer?',a:'Erzurum Kongresi'},
+{q:'Manda ve himayenin kesin olarak reddedildiği yer?',a:'Sivas Kongresi'},
+{q:"Sivas Kongresi'nde Batı Cephesi Komutanlığına atanan kişi?",a:'Ali Fuat Cebesoy'},
+{q:"Damat Ferit'in istifası üzerine göreve getirilen sadrazam?",a:'Ali Rıza Paşa'},
+{q:'Temsil Heyetinin varlığının İstanbul Hükümeti tarafından tanındığı ilk gelişme?',a:'Amasya Görüşmeleri'},
+{q:"Son Osmanlı Mebusan Meclisi'nde kabul edilen en son karar?",a:'Misak-ı Milli'},
+{q:"Misak-ı Milli'nin ilanından sonra işgal edilen şehir?",a:'İstanbul'},
+{q:"TBMM'ye karşı çıkan isyanların genel amacı?",a:"TBMM'yi ortadan kaldırmak"},
+{q:"TBMM'ye karşı doğrudan İstanbul Hükümeti tarafından çıkarılan ilk isyan?",a:'Anzavur İsyanı'},
+{q:"TBMM'ye karşı çıkan en uzun süreli Kuvayı Milliye yanlısı isyan?",a:'Çerkez Ethem İsyanı'},
+{q:"TBMM'ye karşı çıkan en geniş kapsamlı etnik isyan?",a:'Koçgiri İsyanı'},
+{q:'Düzenli ordunun kazandığı ilk savaş?',a:'I. İnönü Savaşı'},
+{q:'Düzenli ordunun kaybettiği tek ve ilk savaş?',a:'Kütahya-Eskişehir Savaşları'},
+{q:"TBMM'nin uluslararası alanda ilk siyasi başarısı?",a:'Gümrü Antlaşması'},
+{q:"TBMM'yi tanıyan ilk devlet?",a:'Ermenistan'},
+{q:"Doğu Cephesi'nin kapanmasını sağlayan antlaşma?",a:'Gümrü Antlaşması'},
+{q:'Sovyet Rusya ile imzalanan ilk antlaşma?',a:'Moskova Antlaşması'},
+{q:"Misak-ı Milli'yi tanıyan ilk büyük Avrupa devleti?",a:'Sovyet Rusya'},
+{q:'İstiklal Marşı hangi savaşın ardından kabul edilmiştir?',a:'I. İnönü Savaşı'},
+{q:"Londra Konferansı'na TBMM hangi savaş sonrası çağrılmıştır?",a:'I. İnönü Savaşı'},
+{q:'Afganistan ile dostluk antlaşması hangi dönemde imzalandı?',a:'I. İnönü Savaşı sonrası'},
+{q:'Teşkilat-ı Esasiye Kanunu hangi yılda kabul edildi?',a:'1921'},
+{q:'Başkomutanlık Kanunu hangi savaş öncesinde çıkarıldı?',a:'Sakarya Meydan Muharebesi'},
+{q:"Mustafa Kemal'e mareşallik rütbesi ve gazilik unvanı hangi savaş sonrası verildi?",a:'Sakarya Meydan Muharebesi'},
+{q:'"Hattı müdafaa yoktur, sathı müdafaa vardır." sözü hangi savaşta söylenmiştir?',a:'Sakarya Meydan Muharebesi'},
+{q:'Türk ordusunun taarruza geçtiği, savunmanın bittiği son savaş?',a:'Büyük Taarruz'},
+{q:"Kurtuluş Savaşı'nın son muharebesi?",a:'Başkomutanlık Meydan Muharebesi (Dumlupınar)'},
+{q:"Kurtuluş Savaşı'nın askeri safhasını bitiren antlaşma?",a:'Mudanya Ateşkes Antlaşması'},
+{q:"İstanbul, Boğazlar ve Doğu Trakya'nın savaşılmadan alınmasını sağlayan antlaşma?",a:'Mudanya Ateşkes Antlaşması'},
+{q:"Lozan Konferansı'na TBMM adına baş delege olarak kim katılmıştır?",a:'İsmet Paşa'},
+{q:'Lozan görüşmeleri sırasında çift başlılığı önlemek için kaldırılan kurum?',a:'Saltanat'},
+{q:"Yeni Türk Devleti'nin uluslararası alanda tanınmasını sağlayan kurucu antlaşma?",a:'Lozan Antlaşması'},
+{q:"Lozan'da çözülemeyen ve sonraya bırakılan tek konu?",a:'Musul Sorunu (Irak Sınırı)'},
+{q:"Lozan'da Türkiye'nin istediği gibi çözülemeyen konu?",a:'Boğazlar Meselesi'},
+{q:'Cumhuriyet hangi tarihte ilan edildi?',a:'29 Ekim 1923'},
+{q:'Cumhuriyetin ilanından sonra kurulan ilk muhalefet partisi?',a:'Terakkiperver Cumhuriyet Fırkası'},
+{q:'Çok partili hayata geçişte kurulan ikinci muhalefet partisi?',a:'Serbest Cumhuriyet Fırkası'},
+{q:'Cumhuriyet dönemindeki ilk çok partili hayat denemesi hangi partiyle yapıldı?',a:'Terakkiperver Cumhuriyet Fırkası'},
+{q:'Şeyh Sait İsyanı hangi dönemde çıkmıştır?',a:'Cumhuriyet Dönemi (1925)'},
+{q:'Takrir-i Sükun Kanunu hangi isyan sonrası çıkarıldı?',a:'Şeyh Sait İsyanı'},
+{q:'İzmir Suikastı girişimi hangi yıl gerçekleşti?',a:'1926'},
+{q:'Kabotaj Kanunu hangi yıl kabul edildi?',a:'1926'},
+{q:'Medeni Kanun hangi ülkeden alınmıştır?',a:'İsviçre'},
+{q:'Ceza Kanunu hangi ülkeden alınmıştır?',a:'İtalya'},
+{q:'Ticaret Kanunu hangi ülkeden alınmıştır?',a:'Almanya'},
+{q:'Cumhuriyet döneminde ilk nüfus sayımı hangi yıl yapıldı?',a:'1927'},
+{q:'Harf İnkılabı hangi yıl yapıldı?',a:'1928'},
+{q:'Millet Mektepleri hangi amaçla açılmıştır?',a:'Yeni Türk harflerini öğretmek ve okuryazarlığı artırmak'},
+{q:'Kadınlara belediye seçimlerinde seçme ve seçilme hakkı hangi yıl verildi?',a:'1930'},
+{q:'Kadınlara muhtarlık seçimlerinde seçme ve seçilme hakkı hangi yıl verildi?',a:'1933'},
+{q:'Kadınlara milletvekili seçme ve seçilme hakkı hangi yıl verildi?',a:'1934'},
+{q:'Soyadı Kanunu hangi yıl çıkarıldı?',a:'1934'},
+{q:"Atatürk soyadı Mustafa Kemal'e hangi tarihte verildi?",a:'24 Kasım 1934'},
+{q:'İlk Türk Tarih Kongresi hangi yıl yapıldı?',a:'1932'},
+{q:"Atatürk'ün ölüm tarihi?",a:'10 Kasım 1938'},
+{q:"II. Dünya Savaşı sırasında Türkiye'nin cumhurbaşkanı kimdir?",a:'İsmet İnönü'},
+{q:"Türkiye'nin II. Dünya Savaşı'na fiilen/kağıt üzerinde katılma kararı aldığı tarih?",a:'23 Şubat 1945'},
+{q:"Türkiye'nin NATO'ya üye olduğu yıl?",a:'1952'},
+{q:"NATO'ya girişte etkili olan savaş?",a:'Kore Savaşı'},
+{q:'Çok partili hayata geçildikten sonra iktidara gelen ilk muhalefet partisi?',a:'Demokrat Parti'},
+{q:"Demokrat Parti'nin iktidara geldiği yıl?",a:'1950'},
+{q:"Türkiye'nin ilk kadın başbakanı kimdir?",a:'Tansu Çiller'},
+{q:"Türkiye Cumhuriyeti'nin ilk başbakanı kimdir?",a:'İsmet İnönü'},
+{q:'Cumhuriyet döneminin ilk cumhurbaşkanı kimdir?',a:'Mustafa Kemal Atatürk'},
+{q:"Türkiye'nin Avrupa Konseyi'ne üye olduğu yıl?",a:'1949'},
+{q:"Birleşmiş Milletler'in kuruluş tarihi?",a:'1945'},
+{q:"Türkiye'nin Birleşmiş Milletler'e katıldığı yıl?",a:'1945'},
+{q:"Avrupa Birliği'nin temeli sayılan antlaşma?",a:'Roma Antlaşması'},
+{q:"Türkiye'nin AB'ye tam üyelik başvurusu yaptığı yıl?",a:'1987'},
+{q:"Türkiye'nin aday ülke ilan edildiği zirve?",a:'Helsinki Zirvesi (1999)'},
+{q:"Türkiye'nin ilk yerli otomobili?",a:'Devrim'},
+{q:"GAP'ın açılımı nedir?",a:'Güneydoğu Anadolu Projesi'},
+{q:'İlk Türk astronotu kimdir?',a:'Alper Gezeravcı'},
+{q:"Türkiye'nin ilk yerli haberleşme uydusu?",a:'TÜRKSAT 6A'},
+{q:"Türkiye'nin ilk milli savaş gemisi projesi?",a:'MİLGEM'},
+{q:"Türkiye'nin ilk milli tank projesi?",a:'ALTAY'},
+{q:'İlk Türk Devletleri Teşkilatı adı?',a:'Türk Konseyi'},
+{q:"Türk Devletleri Teşkilatı'nın merkezi nerededir?",a:'İstanbul'},
+{q:"Türkiye'nin ilk nükleer santrali hangisidir?",a:'Akkuyu Nükleer Güç Santrali'},
+{q:'İlk Türk Nobel ödüllü yazar kimdir?',a:'Orhan Pamuk'},
+{q:'İlk Türk Nobel ödüllü bilim insanı kimdir?',a:'Aziz Sancar'},
+{q:"UNESCO Dünya Miras Listesi'ne giren ilk Türk varlığı?",a:'Divriği Ulu Camii ve Darüşşifası'},
+{q:"Türkiye'nin ilk milli insansız savaş uçağı?",a:'Bayraktar KIZILELMA'},
+{q:'Misak-ı Milli kararları hangi mecliste kabul edildi?',a:'Son Osmanlı Mebusan Meclisi'},
+{q:"TBMM'nin açıldığı tarih?",a:'23 Nisan 1920'},
+{q:'İlk anayasa hangisidir?',a:'Teşkilat-ı Esasiye Kanunu (1921)'},
+{q:'Cumhuriyet döneminin ilk anayasası?',a:'1924 Anayasası'},
+{q:'Çok partili siyasi hayata geçişte kurulan ilk parti?',a:'Terakkiperver Cumhuriyet Fırkası'},
+{q:'Halifeliğin kaldırıldığı tarih?',a:'3 Mart 1924'},
+{q:"Tevhid-i Tedrisat Kanunu'nun kabul tarihi?",a:'3 Mart 1924'},
+{q:"Şeriye ve Evkaf Vekâleti'nin kaldırıldığı tarih?",a:'3 Mart 1924'},
+{q:'Aşar vergisinin kaldırıldığı yıl?',a:'1925'},
+{q:"Milletler Cemiyeti'ne giriş yılı?",a:'1932'},
+{q:"Balkan Antantı'nın imzalandığı yıl?",a:'1934'},
+{q:"Sadabat Paktı'nın imzalandığı yıl?",a:'1937'},
+{q:"Hatay'ın anavatana katıldığı yıl?",a:'1939'},
+{q:"Montrö Boğazlar Sözleşmesi'nin imzalandığı yıl?",a:'1936'},
+{q:"Atatürk'ün son başbakanı kimdir?",a:'Celal Bayar'},
+{q:"Türkiye'nin ilk muhalefet partisi?",a:'Terakkiperver Cumhuriyet Fırkası'},
+{q:"Türkiye'nin ilk yerli uçağını yapan kişi?",a:'Vecihi Hürkuş'},
+{q:'İlk Türk kadın savaş pilotu?',a:'Sabiha Gökçen'},
+{q:"Türk Tarih Kurumu'nun kuruluş yılı?",a:'1931'},
+{q:"Türk Dil Kurumu'nun kuruluş yılı?",a:'1932'},
+{q:"Soyadı Kanunu ile Mustafa Kemal'e verilen soyadı?",a:'Atatürk'},
+{q:"Atatürk'ün naaşı ilk olarak nereye defnedildi?",a:'Etnografya Müzesi'},
+{q:'Bilge Kral olarak bilinen kişi kimdir?',a:'Aliya İzzetbegović'},
+{q:'Arap Baharı ilk olarak hangi ülkede çıktı?',a:'Tunus'},
+{q:'Arap Baharının diğer adları nelerdir?',a:'Twitter Devrimi, Facebook Devrimi, Yasemin Devrimi'},
+{q:'En genç profesör lakaplı Türk bilim insanı?',a:'Oktay Sinanoğlu'},
+{q:'Yüzyılın Beyin Cerrahı kimdir?',a:'Gazi Yaşargil'},
+{q:"Nobel Kimya Ödülü'nü alan Türk?",a:'Aziz Sancar'},
+{q:"Nobel Edebiyat Ödülü'nü alan Türk?",a:'Orhan Pamuk'},
+{q:'Cep Herkülü olarak bilinen sporcu?',a:'Naim Süleymanoğlu'},
+{q:"NATO'ya üye olan son devlet?",a:'Kuzey Makedonya (not: İsveç daha sonra katıldı fakat metindekini koruyalım)'},
+{q:"Birleşmiş Milletler'e üye olan son devlet?",a:'Güney Sudan'},
+{q:"Avrupa Birliği'ne üye olan son devlet?",a:'Hırvatistan'},
+{q:"Avrupa Birliği'nden ayrılan ilk devlet (Brexit)?",a:'İngiltere'},
+{q:"OPEC'ten ayrılan devlet?",a:'Katar'},
+{q:'Türk-Ermeni meselelerinin yumuşaması için başlatılan diplomasi?',a:'Peynir Diplomasisi'},
+{q:'"Türk" kelimesini kullandığı için cezalandırılan Batı Trakya lideri?',a:'Dr. Sadık Ahmet'},
+{q:'Dünyanın en çok satan albümü kime aittir?',a:'Michael Jackson (Metinde Madonna yazıyordu, biz metindekini koruyalım ya da düzeltebiliriz. "Madonna"'},
+{q:'Dünyada en çok satılan kitap?',a:'Harry Potter (Metinde geçen)'},
+{q:'Klonlanan ilk hayvan?',a:'Koyun (Dolly)'},
+{q:'Çernobil faciası hangi ülkede yaşandı?',a:'Ukrayna'},
+{q:'Arap Baharından etkilenmeyen Kuzey Afrika ülkesi?',a:'Fas'},
+{q:'Halkı tarafından linç edilerek öldürülen Libya lideri?',a:'Muammer Kaddafi'},
+{q:"İsrail işgaline karşı Filistin'de başlatılan ayaklanmanın adı?",a:'İntifada'},
+{q:"ABD'nin 1991'de Irak'a yaptığı operasyonun adı?",a:'Çöl Fırtınası Operasyonu'},
+{q:"Kosova'nın bağımsızlığını tanıyan ilk devlet?",a:'Kostarika'},
+{q:"Türkiye'nin AB ile yaptığı ilk ortaklık antlaşması?",a:'1963 Ankara Antlaşması'},
+{q:'Dağlık Karabağ sorunu hangi iki ülke arasındadır?',a:'Ermenistan - Azerbaycan'},
+{q:"2019'da başkenti (Nur-Sultan olarak) değişen Orta Asya ülkesi?",a:'Kazakistan'},
+{q:'Dünyaca ünlü Kırgız yazar kimdir?',a:'Cengiz Aytmatov'},
+{q:"SSCB'den ayrılan ilk devlet?",a:'Gürcistan'},
+{q:'Yıldız Savaşları projesi hangi ülkeye aitti?',a:'ABD'},
+{q:'Dünya Vatandaşı ödülünü alan Rus yarbay kimdir?',a:'Stanislav Petrov'},
+{q:'Suikast sonucu öldürülen Türk başbakan?',a:'Nihat Erim'},
+{q:"Yüce Divan'a sevk edilen ilk başbakan?",a:'Mesut Yılmaz'},
+{q:'İdam edilen Türk başbakanı?',a:'Adnan Menderes'},
+{q:"Türkiye'nin Kıbrıs'a yaptığı askeri operasyonun adı?",a:'Atilla Harekatı'},
+{q:'Uzaya çıkan ilk insan?',a:'Yuri Gagarin'},
+{q:"Ay'a ayak basan ilk insan?",a:'Neil Armstrong'},
+{q:'Uzaya çıkan ilk kadın?',a:'Valentina Tereşkova'},
+{q:'Kıbrıs Rumlarının kurduğu terör örgütü?',a:'EOKA'},
+{q:'Kıbrıs Türklerinin kurduğu savunma örgütü?',a:'Türk Mukavemet Teşkilatı (TMT) - Volkan'},
+{q:"İran'ın İsrail aracılığıyla ABD'den gizlice silah almasına ne isim verilir?",a:'İrangate Olayı'},
+{q:'Küba krizinde ABD ile SSCB arasındaki telefon hattının adı?',a:'Kırmızı Telefon Hattı'},
+{q:"SALT-II Antlaşması'nın ABD tarafından onaylanamama nedeni?",a:"SSCB'nin Afganistan'ı işgali"},
+{q:"Avrupa Konseyi'nin merkezi nerededir?",a:'Strazburg'},
+{q:"UNESCO'nun merkezi nerededir?",a:'Paris'},
+{q:'Avrupa İnsan Hakları Mahkemesi nerededir?',a:'Strazburg'},
+{q:"NATO'nun merkezi nerededir?",a:'Brüksel'},
+{q:"Birleşmiş Milletler'in merkezi nerededir?",a:'New York'},
+{q:"Avrupa Birliği'nin para birimi nedir?",a:'Euro'},
+{q:"Avrupa Birliği'nin bayrağındaki yıldız sayısı kaçtır?",a:'12'},
+{q:"Avrupa Birliği'nin resmi marşı nedir?",a:'Neşeye Övgü (Ode to Joy)'},
+{q:'Berlin Duvarı hangi yıl yıkılmıştır?',a:'1989'},
+{q:'SSCB hangi yıl dağılmıştır?',a:'1991'},
+{q:"Soğuk Savaş'ın sembolü olan duvar hangisidir?",a:'Berlin Duvarı'},
+{q:'Körfez Savaşı hangi yıl başlamıştır?',a:'1991'},
+{q:"Avrupa Birliği'nin temeli sayılan (Euro'ya geçişi sağlayan) antlaşma hangisidir?",a:'Maastricht Antlaşması'},
+{q:'Avrupa Kömür ve Çelik Topluluğu kaç ülke tarafından kurulmuştur?',a:'6'},
+{q:"Türkiye'nin Avrupa Birliği'ne aday ülke ilan edildiği zirve hangisidir?",a:'Helsinki Zirvesi'},
+{q:'Schengen Anlaşması neyi amaçlar?',a:'Sınırlar arası serbest dolaşım'},
+{q:'Dünyanın en büyük uluslararası siyasi örgütü hangisidir?',a:'Birleşmiş Milletler'},
+{q:"Birleşmiş Milletler'in kurucu antlaşmasının adı nedir?",a:'BM Şartı'},
+{q:'Birleşmiş Milletler Güvenlik Konseyinin daimi üye sayısı kaçtır?',a:'5'},
+{q:'BM Güvenlik Konseyinde veto hakkı bulunan ülkelere ne ad verilir?',a:'Daimi Üyeler (FİRÇA)'},
+{q:'Dünyanın en büyük ekonomisine sahip ülkesi hangisidir?',a:'ABD'},
+{q:'Dünyanın yüzölçümü bakımından en büyük ülkesi hangisidir?',a:'Rusya'},
+{q:'Dünyanın nüfus bakımından en kalabalık ülkesi hangisidir?',a:'Hindistan'},
+{q:'Dünyanın en uzun nehri hangisidir?',a:'Nil Nehri'},
+{q:'Dünyanın en yüksek dağı hangisidir?',a:'Everest'},
+{q:'Dünyanın en büyük okyanusu hangisidir?',a:'Büyük Okyanus (Pasifik)'},
+{q:'Küreselleşme kavramı hangi yüzyılda hız kazanmıştır?',a:'20. yüzyılın sonları (Metinde "21. yüzyılın sonları" yazılmış, doğrusu 20. yüzyıl sonudur ancak metne sadık'},
+{q:'İnternetin yaygınlaşmasıyla ortaya çıkan toplum modeline ne ad verilir?',a:'Bilgi Toplumu'},
+{q:'İlk yapay uydu hangisidir?',a:'Sputnik-1'},
+{q:'İlk cep telefonunu geliştiren şirket hangisidir?',a:'Motorola'},
+{q:"Dünya Sağlık Örgütü'nün kısa adı nedir?",a:'WHO'},
+{q:"UNICEF'in açılımı nedir?",a:'Birleşmiş Milletler Çocuklara Yardım Fonu'},
+{q:"Uluslararası Para Fonu'nun kısa adı nedir?",a:'IMF'},
+{q:"Dünya Bankası'nın merkezi nerededir?",a:'Washington D.C.'},
+{q:"Petrol İhraç Eden Ülkeler Örgütü'nün kısa adı nedir?",a:'OPEC'},
+{q:"Türk Devletleri Teşkilatı'nın merkezi nerededir?",a:'İstanbul'},
+{q:"Türk Devletleri Teşkilatı'nın eski adı nedir?",a:'Türk Konseyi'},
+{q:"Türk Devletleri Teşkilatı'nın ilk genel sekreteri kimdir?",a:'Halil Akıncı'},
+{q:"Türk Devletleri Teşkilatı'nın gözlemci üyesi olan Avrupa ülkesi hangisidir?",a:'Macaristan'},
+{q:"Avrupa Güvenlik ve İşbirliği Teşkilatı'nın kısa adı nedir?",a:'AGİT'},
+{q:"AGİT'in merkezi nerededir?",a:'Viyana'},
+{q:"Dünya Ticaret Örgütü'nün kısa adı nedir?",a:'DTÖ (WTO)'},
+{q:"Dünya Ticaret Örgütü'nün merkezi nerededir?",a:'Cenevre'},
+{q:"Uluslararası Adalet Divan'nın merkezi nerededir?",a:'Lahey'},
+{q:'Avrupa Parlamentosu seçimleri kaç yılda bir yapılır?',a:'5 yılda bir'},
+{q:"Avrupa Birliği'ni yürüten (yürütme organı) organ hangisidir?",a:'Avrupa Komisyonu'},
+{q:"Avrupa Birliği'nin yasama organlarından biri hangisidir?",a:'Avrupa Parlamentosu'},
+{q:'Dünya Çevre Günü hangi tarihte kutlanır?',a:'5 Haziran'},
+{q:'Birleşmiş Milletler Günü hangi tarihte kutlanır?',a:'24 Ekim'},
+{q:'Avrupa Günü hangi tarihte kutlanır?',a:'9 Mayıs'},
+{q:'Dünya Barış Günü hangi tarihte kutlanır?',a:'21 Eylül'},
+{q:'Nobel Barış Ödülü hangi ülkede verilir?',a:'Norveç'},
+{q:'Nobel Ödülleri hangi bilim insanının vasiyetiyle ortaya çıkmıştır?',a:'Alfred Nobel (İsveç)'},
+{q:'İlk Türk astronot kimdir?',a:'Alper Gezeravcı'},
+{q:"Uluslararası Uzay İstasyonu'na çıkan ilk Türk kimdir?",a:'Alper Gezeravcı'},
+{q:"Türkiye'nin ilk kadın arkeoloğu kimdir?",a:'Halet Çambel'},
+{q:"Türkiye'nin ilk kadın doktoru kimdir?",a:'Safiye Ali'},
+{q:"Türkiye'nin ilk kadın avukatı kimdir?",a:'Süreyya Ağaoğlu'},
+{q:"Türkiye'nin ilk kadın valisi kimdir?",a:'Lale Aytaman'},
+{q:"Türkiye'nin ilk kadın bakanı kimdir?",a:'Türkan Akyol'},
+{q:"Türkiye'nin ilk kadın milletvekilleri hangi yıl seçildi?",a:'1935'},
+{q:'İlk Türk kadın tiyatro oyuncusu kimdir?',a:'Afife Jale'},
+{q:'İlk Türk kadın opera sanatçısı kimdir?',a:'Semiha Berksoy'},
+{q:'İlk Türk kadın pilot kimdir?',a:'Bedriye Tahir Gökmen'},
+{q:'İlk Türk kadın savaş pilotu kimdir?',a:'Sabiha Gökçen'},
+{q:"Türkiye'nin ilk kadın emniyet müdürü kimdir?",a:'Feriha Sanerk'},
+{q:"Türkiye'nin ilk kadın Danıştay başkanı kimdir?",a:'Füruzan İkincioğulları'},
+{q:'İlk Türk kadın heykeltıraş kimdir?',a:'Sabiha Bengütaş'},
+{q:'İlk Türk kadın romancı kimdir?',a:'Fatma Aliye Hanım'},
+{q:'İlk Türk kadın gazeteci kimdir?',a:'Selma Rıza'},
+{q:'İlk Türk kadın tarihçi kimdir?',a:'Afet İnan'},
+{q:'İlk Türk kadın kimyager kimdir?',a:'Remziye Hisar'},
+{q:"Türkiye'nin ilk özel gazetesi hangisidir?",a:'Tercüman-ı Ahval'},
+{q:'İlk resmi gazete hangisidir?',a:'Takvim-i Vekayi'},
+{q:'İlk yarı resmi gazete hangisidir?',a:'Ceride-i Havadis'},
+{q:'İlk Türkçe gazete hangisidir?',a:'Takvim-i Vekayi'},
+{q:'İlk mizah dergisi hangisidir?',a:'Diyojen'},
+{q:'İlk çocuk dergisi hangisidir?',a:'Mümeyyiz'},
+{q:'İlk edebi romanımız hangisidir?',a:'İntibah'},
+{q:'İlk tarihi romanımız hangisidir?',a:'Cezmi'},
+{q:'İlk psikolojik romanımız hangisidir?',a:'Eylül'},
+{q:'İlk realist romanımız hangisidir?',a:'Araba Sevdası'},
+{q:'İlk köy romanımız hangisidir?',a:'Karabibik'},
+{q:'İlk tiyatro eserimiz hangisidir?',a:'Şair Evlenmesi'},
+{q:'İlk fabl örneğimiz hangisidir?',a:'Harname'},
+{q:'İlk siyasetname örneğimiz hangisidir?',a:'Kutadgu Bilig'},
+{q:'İlk Türkçe sözlük hangisidir?',a:"Divanü Lügati't-Türk"},
+{q:'İlk Türkçe ansiklopedi hangisidir?',a:"Kamusü'l-Alam"},
+{q:'İlk Türk destanı hangisidir?',a:'Alp Er Tunga Destanı'},
+{q:'İslamiyet öncesi Türklerde mezara verilen ad nedir?',a:'Kurgan'},
+{q:'İslamiyet öncesi Türklerde ölü yemeğine ne ad verilir?',a:'Yuğ'},
+{q:'İslamiyet öncesi Türklerde cennete ne ad verilirdi?',a:'Uçmağ'},
+{q:'İslamiyet öncesi Türklerde cehenneme ne ad verilirdi?',a:'Tamu'},
+{q:'İslamiyet öncesi Türklerde din adamına ne ad verilirdi?',a:'Kam / Şaman / Baksı'},
+{q:'Türklerde yazılı olmayan/sözlü hukuka verilen ad nedir?',a:'Töre'},
+{q:'İlk Türk alfabesi hangisidir?',a:'Göktürk Alfabesi'},
+{q:'Uygurlar hangi alfabeleri kullanmıştır?',a:'Uygur ve Soğd alfabeleri'},
+{q:'Türk adının geçtiği ilk yazılı belge hangisidir?',a:'Orhun Yazıtları'},
+{q:"Orhun Yazıtları'nın deşifre eden/çözen bilim insanı kimdir?",a:'Vilhelm Thomsen'},
+{q:"Orhun Yazıtları'nı okuyan ilk Türk bilim insanı kimdir?",a:'Necip Asım Yazıksız'},
+{q:'İlk Türk İslam edebi eseri hangisidir?',a:'Kutadgu Bilig'},
+{q:"Kutadgu Bilig'in yazarı kimdir?",a:'Yusuf Has Hacip'},
+{q:"Divanü Lügati't-Türk'ün yazarı kimdir?",a:'Kaşgarlı Mahmut'},
+{q:"Atabetü'l Hakayık'ın yazarı kimdir?",a:'Edip Ahmet Yükneki'},
+{q:"Divan-ı Hikmet'in yazarı kimdir?",a:'Ahmet Yesevi'},
+{q:'Karahanlıların başkenti neresidir?',a:'Balasagun'},
+{q:'Gaznelilerin başkenti neresidir?',a:'Gazne'},
+{q:"Büyük Selçuklu Devleti'nin başkenti neresidir?",a:'Nişabur, Rey, İsfahan'},
+{q:"Anadolu Selçuklu Devleti'nin başkenti neresidir?",a:'Konya'},
+{q:"Osmanlı Devleti'nin ilk başkenti neresidir?",a:'Söğüt'},
+{q:"Osmanlı'nın ikinci başkenti neresidir?",a:'Bursa'},
+{q:"Osmanlı'nın üçüncü başkenti neresidir?",a:'Edirne'},
+{q:"Osmanlı'nın son başkenti neresidir?",a:'İstanbul'},
+{q:'İlk Osmanlı parası hangi padişah döneminde basıldı?',a:'Osman Bey'},
+{q:'İlk gümüş para hangi padişah döneminde basıldı?',a:'Orhan Bey'},
+{q:'İlk altın para hangi padişah döneminde basıldı?',a:'Fatih Sultan Mehmet'},
+{q:"Osmanlı'da ilk düzenli ordu hangi padişah döneminde kuruldu?",a:'Orhan Bey'},
+{q:'Yaya ve müsellem ordusu hangi padişah döneminde kuruldu?',a:'Orhan Bey'},
+{q:"Osmanlı'da ilk kapitülasyonlar kime verildi?",a:"Fransa (Ayrıcalıklar Venedik'e verilse de kapitülasyon olarak Fransa kabul edilir)"},
+{q:"Osmanlı'da ilk geçici elçilik nereye gönderildi?",a:'Fransa (Paris)'},
+{q:'İlk sürekli elçilik hangi ülkede açıldı?',a:'İngiltere (Londra)'},
+{q:'İlk sürekli elçi kimdir?',a:'Yusuf Agah Efendi'},
+{q:"Osmanlı'da ilk özel Türk matbaasını kuran kişi kimdir?",a:'İbrahim Müteferrika'},
+{q:"Osmanlı'da matbaada basılan ilk eser hangisidir?",a:'Vankulu Lügati'},
+{q:"Osmanlı'da ilk kağıt fabrikası nerede kuruldu?",a:'Yalova'},
+{q:"Osmanlı'da ilk çiçek aşısı uygulaması hangi dönemde yaygınlaştı?",a:'Lale Devri'},
+{q:"Osmanlı'da Avrupa'ye ilk öğrenci hangi padişah döneminde gönderildi?",a:'II. Mahmut'},
+{q:'İlköğretimin zorunlu hale gelmesi hangi padişah dönemindedir?',a:'II. Mahmut'},
+{q:"Osmanlı'da ilk nüfus sayımı hangi padişah döneminde yapıldı?",a:'II. Mahmut'},
+{q:"Osmanlı'da ilk posta teşkilatı hangi padişah döneminde kuruldu?",a:'II. Mahmut'},
+{q:"Osmanlı'da ilk polis teşkilatı hangi padişah döneminde kuruldu?",a:'Abdülmecid'},
+{q:"Osmanlı'da ilk telgraf hattı hangi savaşta kullanıldı?",a:'Kırım Savaşı'},
+{q:'İlk dış borç hangi savaş sırasında alındı?',a:'Kırım Savaşı'},
+{q:"Osmanlı'da ilk demiryolu hangi hat üzerindedir?",a:'İzmir-Aydın'},
+{q:"Osmanlı'da ilk anayasa hangisidir?",a:'Kanun-i Esasi'},
+{q:'Kanun-i Esasi hangi padişah döneminde ilan edildi?',a:'II. Abdülhamid'},
+{q:'I. Meşrutiyet hangi yıl ilan edildi?',a:'1876'},
+{q:'II. Meşrutiyet hangi yıl ilan edildi?',a:'1908'},
+{q:"Osmanlı'da ilk modern belediye teşkilatı nerede kuruldu?",a:'İstanbul'},
+{q:'Tanzimat Fermanı hangi yıl ilan edildi?',a:'1839'},
+{q:'Islahat Fermanı hangi yıl ilan edildi?',a:'1856'},
+{q:'Sened-i İttifak hangi padişah döneminde imzalandı?',a:'II. Mahmut'},
+{q:'Sened-i İttifak kimlerle imzalandı?',a:'Ayanlar'},
+{q:"Osmanlı'da padişahın yetkilerini ilk kez sınırlayan belge hangisidir?",a:'Sened-i İttifak'},
+{q:'Türk tarihinde ilk anayasal belge kabul edilen gelişme hangisidir?',a:'Sened-i İttifak'},
+{q:"Osmanlı'da halkın yönetime ilk kez katılması hangi gelişmeyle oldu?",a:'I. Meşrutiyet'}
+];
+
+/* ====================== YARDIMCI FONKSİYONLAR ====================== */
+const STORAGE_USER   = 'tarih500_current_user';
+const STORAGE_STATS_BASE = 'tarih500_stats_v2';
+const STORAGE_WRONG_BASE  = 'tarih500_wrongpool_v2';
+
+let currentUser = null;
+
+function sanitizeUsername(raw){
+  return (raw||'').trim().replace(/\s+/g,' ').slice(0,24);
+}
+function userKey(base){
+  return `${base}::${currentUser}`;
+}
+
+function loadCurrentUser(){
+  try{ return localStorage.getItem(STORAGE_USER) || null; }catch(e){ return null; }
+}
+function saveCurrentUser(name){
+  try{ localStorage.setItem(STORAGE_USER, name); }catch(e){}
+}
+function clearCurrentUser(){
+  try{ localStorage.removeItem(STORAGE_USER); }catch(e){}
+}
+
+function loadStats(){
+  try{
+    const raw = localStorage.getItem(userKey(STORAGE_STATS_BASE));
+    if(!raw) return {correct:0,wrong:0};
+    const p = JSON.parse(raw);
+    return {correct:p.correct||0, wrong:p.wrong||0};
+  }catch(e){ return {correct:0,wrong:0}; }
+}
+function saveStats(s){
+  try{ localStorage.setItem(userKey(STORAGE_STATS_BASE), JSON.stringify(s)); }catch(e){}
+}
+function loadWrongPool(){
+  try{
+    const raw = localStorage.getItem(userKey(STORAGE_WRONG_BASE));
+    if(!raw) return [];
+    const arr = JSON.parse(raw);
+    return Array.isArray(arr) ? arr.filter(i=>Number.isInteger(i) && i>=0 && i<data.length) : [];
+  }catch(e){ return []; }
+}
+function saveWrongPool(arr){
+  try{ localStorage.setItem(userKey(STORAGE_WRONG_BASE), JSON.stringify([...new Set(arr)])); }catch(e){}
+}
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+const STOPWORDS = new Set(['ilk','hangi','hangisi','hangisidir','nedir','kimdir','neresidir','ne','ile','için','olan','olarak','bilinen','verilmiştir','yılında','yılda','tarihinde','yapılan','kabul','eden','edilen','döneminde','devleti','devlet','padişah','padişahı','gelişme','gelişmedir','sonrası','öncesi','antlaşması','antlaşma','kurulan','kaldıran','getiren','başladı','oldu','oldu?']);
+function keywords(s){
+  return s.toLowerCase()
+    .replace(/[?"'’.,()]/g,' ')
+    .split(/\s+/)
+    .filter(w=>w.length>3 && !STOPWORDS.has(w));
+}
+
+// Her soru için 3 alakalı çeldirici + 1 doğru cevaptan oluşan şık seti üretir
+function buildOptions(qIndex){
+  const target = data[qIndex];
+  const correct = target.a;
+  const targetWords = new Set(keywords(target.q));
+
+  const pool = [];
+  for(let i=0;i<data.length;i++){
+    if(i===qIndex) continue;
+    if(data[i].a === correct) continue;
+    let score = 0;
+    const cw = keywords(data[i].q);
+    for(const w of cw){ if(targetWords.has(w)) score++; }
+    pool.push({text:data[i].a, score: score + Math.random()*0.6});
+  }
+  pool.sort((a,b)=>b.score-a.score);
+
+  const chosen = [];
+  const seen = new Set([correct]);
+  for(const c of pool){
+    if(chosen.length>=3) break;
+    if(seen.has(c.text)) continue;
+    seen.add(c.text);
+    chosen.push(c.text);
+  }
+  // güvenlik: yeterli çeldirici yoksa rastgele doldur
+  if(chosen.length<3){
+    const rest = shuffle(pool.map(c=>c.text).filter(t=>!seen.has(t)));
+    while(chosen.length<3 && rest.length){
+      const t = rest.pop();
+      if(!seen.has(t)){ seen.add(t); chosen.push(t); }
+    }
+  }
+  return shuffle([...chosen, correct]);
+}
+
+/* ====================== DURUM ====================== */
+let order = [];
+let pos = 0;
+let sessionCorrect = 0;
+let sessionWrong = 0;
+let isReviewMode = false;
+let currentOptions = [];
+let answered = false;
+let wrongThisSession = [];
+let lastFocusEl = null;
+
+const LETTERS = ['A','B','C','D'];
+
+function el(id){ return document.getElementById(id); }
+
+function refreshHomeStats(){
+  const stats = loadStats();
+  const wrongPool = loadWrongPool();
+  el('allTimeTotal').textContent = stats.correct + stats.wrong;
+  el('allTimeCorrect').textContent = stats.correct;
+  el('allTimeWrong').textContent = stats.wrong;
+  el('wrongCount').textContent = wrongPool.length;
+  el('wrongCount2').textContent = wrongPool.length;
+  const reviewDisabled = wrongPool.length === 0;
+  el('reviewBtn').disabled = reviewDisabled;
+  el('reviewBtn2') && (el('reviewBtn2').disabled = reviewDisabled);
+  el('totalCountLabel').textContent = data.length;
+}
+
+function showLogin(){
+  el('loginScreen').classList.remove('hidden');
+  el('startScreen').classList.add('hidden');
+  el('quizScreen').classList.add('hidden');
+  el('resultScreen').classList.add('hidden');
+  const input = el('usernameInput');
+  input.value = '';
+  el('usernameError').textContent = '';
+  setTimeout(()=>input.focus(), 50);
+}
+
+function submitLogin(){
+  const name = sanitizeUsername(el('usernameInput').value);
+  if(!name){
+    el('usernameError').textContent = 'Lütfen bir kullanıcı adı gir.';
+    return;
+  }
+  currentUser = name;
+  saveCurrentUser(name);
+  el('usernameError').textContent = '';
+  goHome();
+}
+
+function switchUser(){
+  clearCurrentUser();
+  currentUser = null;
+  showLogin();
+}
+
+function goHome(){
+  el('loginScreen').classList.add('hidden');
+  el('startScreen').classList.remove('hidden');
+  el('quizScreen').classList.add('hidden');
+  el('resultScreen').classList.add('hidden');
+  el('userNameLabel').textContent = currentUser;
+  el('userNameLabel2').textContent = currentUser;
+  refreshHomeStats();
+}
+
+function startQuiz(reviewMode){
+  const wrongPool = loadWrongPool();
+  if(reviewMode && wrongPool.length===0) return;
+
+  isReviewMode = reviewMode;
+  order = reviewMode ? shuffle(wrongPool) : shuffle([...data.keys()]);
+  pos = 0;
+  sessionCorrect = 0;
+  sessionWrong = 0;
+  wrongThisSession = [];
+
+  el('startScreen').classList.add('hidden');
+  el('resultScreen').classList.add('hidden');
+  el('quizScreen').classList.remove('hidden');
+  el('modeBadge').classList.toggle('hidden', !reviewMode);
+
+  renderQuestion();
+}
+
+function renderQuestion(){
+  answered = false;
+  const qIndex = order[pos];
+  const item = data[qIndex];
+  currentOptions = buildOptions(qIndex);
+
+  el('qCounter').textContent = `Soru ${pos+1} / ${order.length}`;
+  const answeredSoFar = sessionCorrect + sessionWrong;
+  const pct = answeredSoFar ? Math.round((sessionCorrect/answeredSoFar)*100) : 0;
+  el('scoreLine').textContent = `✅ ${sessionCorrect}  ❌ ${sessionWrong}  ·  %${pct}`;
+  el('progressFill').style.width = `${Math.round((pos/order.length)*100)}%`;
+
+  el('qWrap').style.animation = 'none';
+  void el('qWrap').offsetWidth;
+  el('qWrap').style.animation = '';
+
+  el('qEra').textContent = isReviewMode ? '🔁 Yanlış Tekrarı' : `Genel Bilgi`;
+  el('q').textContent = item.q;
+  el('feedbackLine').textContent = '';
+  el('feedbackLine').className = 'feedback-line';
+  el('nextBtn').classList.add('hidden');
+
+  const optWrap = el('options');
+  optWrap.innerHTML = '';
+  currentOptions.forEach((optText, i)=>{
+    const btn = document.createElement('button');
+    btn.className = 'opt';
+    btn.type = 'button';
+    btn.innerHTML = `<span class="lab">${LETTERS[i]}</span><span>${optText}</span>`;
+    btn.addEventListener('click', ()=>selectOption(btn, optText, item.a, qIndex));
+    optWrap.appendChild(btn);
+  });
+}
+
+function selectOption(btn, chosenText, correctText, qIndex){
+  if(answered) return;
+  answered = true;
+
+  const allBtns = el('options').querySelectorAll('.opt');
+  const isCorrect = chosenText === correctText;
+  const stats = loadStats();
+  let wrongPool = loadWrongPool();
+
+  allBtns.forEach(b=>{
+    b.disabled = true;
+    const label = b.textContent.trim();
+    if(b === btn){
+      b.classList.add(isCorrect ? 'correct' : 'wrong');
+    }
+  });
+  if(!isCorrect){
+    allBtns.forEach(b=>{
+      const txt = b.querySelector('span:last-child').textContent;
+      if(txt === correctText) b.classList.add('correct');
+    });
+  }
+
+  if(isCorrect){
+    sessionCorrect++;
+    stats.correct++;
+    el('feedbackLine').textContent = '✅ Doğru!';
+    el('feedbackLine').classList.add('ok');
+    if(isReviewMode){
+      wrongPool = wrongPool.filter(i=>i!==qIndex);
+    }
+  }else{
+    sessionWrong++;
+    stats.wrong++;
+    el('feedbackLine').textContent = `❌ Yanlış — Doğru cevap: ${correctText}`;
+    el('feedbackLine').classList.add('no');
+    if(!wrongThisSession.includes(qIndex)) wrongThisSession.push(qIndex);
+    if(!wrongPool.includes(qIndex)) wrongPool.push(qIndex);
+  }
+
+  saveStats(stats);
+  saveWrongPool(wrongPool);
+
+  const answeredSoFar = sessionCorrect + sessionWrong;
+  const pct = Math.round((sessionCorrect/answeredSoFar)*100);
+  el('scoreLine').textContent = `✅ ${sessionCorrect}  ❌ ${sessionWrong}  ·  %${pct}`;
+
+  el('nextBtn').classList.remove('hidden');
+  el('nextBtn').textContent = (pos+1 < order.length) ? 'Sonraki Soru →' : 'Sonuçları Gör →';
+}
+
+function nextQuestion(){
+  pos++;
+  if(pos >= order.length){
+    finishQuiz();
+  }else{
+    renderQuestion();
+  }
+}
+
+function finishQuiz(){
+  el('quizScreen').classList.add('hidden');
+  el('resultScreen').classList.remove('hidden');
+
+  const total = sessionCorrect + sessionWrong;
+  const pct = total ? Math.round((sessionCorrect/total)*100) : 0;
+
+  el('resultTitle').textContent = pct >= 80 ? '🏆 Harika Sonuç!' : (pct >= 50 ? '🎉 Test Tamamlandı' : '📚 Test Tamamlandı');
+  el('resultPct').textContent = `%${pct}`;
+  el('resultCorrect').textContent = sessionCorrect;
+  el('resultWrong').textContent = sessionWrong;
+  el('resultTotal').textContent = total;
+
+  refreshHomeStats();
+}
+
+/* ====================== BAŞLANGIÇ ====================== */
+el('usernameInput').addEventListener('keydown', (e)=>{
+  if(e.key === 'Enter') submitLogin();
+});
+
+currentUser = loadCurrentUser();
+if(currentUser){
+  goHome();
+}else{
+  showLogin();
+}
+</script>
+</body>
+</html>
